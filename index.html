@@ -47,7 +47,7 @@ button:disabled{opacity:.45;box-shadow:none}
 #musicBtn{position:fixed;top:14px;right:14px;z-index:9;width:44px;height:44px;padding:0;font-size:20px;background:rgba(255,255,255,.15);box-shadow:none}
 .popballoon{position:absolute;font-size:52px;cursor:pointer;transition:transform .2s;animation:bob 1.6s infinite alternate}
 @keyframes bob{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
-.starbtn{font-size:58px;background:none;box-shadow:none;padding:8px 4px;opacity:.3;filter:grayscale(1);transition:all .45s}
+.starbtn{font-size:58px;background:none;box-shadow:none;padding:8px 4px;opacity:.65;filter:grayscale(1);transition:all .45s}
 .starbtn.lit{opacity:1;filter:drop-shadow(0 0 16px rgba(255,209,102,.95));animation:starpop .6s ease}@keyframes starpop{0%{transform:scale(.6) rotate(-30deg)}55%{transform:scale(1.45) rotate(12deg)}100%{transform:scale(1.18)}}
 .arrow{font-size:40px;color:#ffd166;cursor:pointer;margin:6px 0 2px;animation:bob2 1.2s infinite alternate;line-height:1.1}@keyframes bob2{from{transform:translateY(0);opacity:.75}to{transform:translateY(8px);opacity:1}}
 .envelope{position:relative;width:min(80vw,320px);height:150px;margin:20px auto 6px;background:linear-gradient(160deg,#fff7e6,#ffe9c4);border-radius:14px;box-shadow:0 16px 34px rgba(0,0,0,.4);cursor:pointer;overflow:hidden;animation:bob2 1.4s infinite alternate}
@@ -130,10 +130,10 @@ button:disabled{opacity:.45;box-shadow:none}
 <h1>第三关</h1><p class="sub">刮刮卡，刮出今年的好运</p>
 <div id="scratch"><div class="prize">🍀 今年运势 🍀<br>身体倍儿棒<br>好事排着队来</div><canvas id="cv" width="300" height="170"></canvas></div>
 <p class="sub" id="m3">用手指把金色涂层刮开</p>
-<button id="b3" class="hidden pulse" onclick="go(6)">通关啦，看最后的惊喜 🎉</button>
+<button id="b3" class="hidden pulse" onclick="go(6)">还有最后一关：点星星许愿 ⭐</button>
 </section>
 <section id="s6" class="hidden">
-<h1>第四关</h1><p class="sub">点亮五颗星，许个愿<br>一颗星一个愿望</p>
+<h1>第四关</h1><p class="sub">最后一关啦<br>挨个点一点五颗星，一颗星一个愿望</p>
 <div id="starRow" style="margin:34px 0 10px"></div>
 <div id="wishText" style="font-size:38px;font-weight:800;color:#ffd166;letter-spacing:3px;min-height:64px;margin:18px 0 30px;text-shadow:0 4px 20px rgba(255,180,70,.55)"></div>
 <button id="b7" class="hidden pulse" onclick="go(7)">许愿完成，看惊喜 🎉</button>
@@ -215,7 +215,7 @@ function scratch(e){if(!down)return;const[x,y]=pos(e);const now=Date.now();
 if(lastPos&&Math.hypot(x-lastPos[0],y-lastPos[1])>14&&now-lastScr>150){rustle();lastScr=now}
 lastPos=[x,y];
 ctx.beginPath();ctx.arc(x,y,26,0,7);ctx.fill();
-if(++scratched>26){document.getElementById('m3').textContent='刮出来了！好运签到手。';
+if(++scratched>26){document.getElementById('m3').textContent='刮出来了！好运签到手，还有最后一关。';
 document.getElementById('b3').classList.remove('hidden')}}
 cv.addEventListener('pointerdown',e=>{down=true;scratch(e)});
 cv.addEventListener('pointermove',scratch);addEventListener('pointerup',()=>{down=false;lastPos=null});
